@@ -14,7 +14,8 @@ import { OpenScreen } from './screens/Open'
 import { SharedScreen } from './screens/Shared'
 import { InstructionsScreen } from './screens/Instructions'
 import { Solo } from './Solo'
-import { lazy, Suspense } from 'react'
+import { titleFor } from './lib/seo'
+import { lazy, Suspense, useEffect } from 'react'
 
 /** Dev only (/dev/pixels). The lazy import sits in the DEV branch, so a production build folds this to null and neither the page nor its color math reaches the bundle. */
 const DevPixels = import.meta.env.DEV ? lazy(() => import('./screens/DevPixels').then(m => ({ default: m.DevPixels }))) : null
@@ -47,6 +48,7 @@ function Routes() {
 /** 15_SIMPLIFY §1: one shared header above every route but the solo shell renders. */
 function Page() {
   const path = usePath()
+  useEffect(() => { document.title = titleFor(path) }, [path])
   if (!hasHeader(path)) return <Routes />
   return <AppChrome><Routes /></AppChrome>
 }
