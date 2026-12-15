@@ -1,30 +1,27 @@
-<p align="center"><img src="public/brand/readme-banner.svg" alt="Tearsheet" width="600"></p>
-
-<p align="center"><b>Taste you can trace.</b></p>
-
-<p align="center">Tearsheet takes the photos you already save and pulls out what makes each one look the way it does: not the objects or the colors, but the relationships between them, like proportion, contrast, and where the one bright thing sits. Then it carries those relationships into product screens, with every choice traced back to a spot on a photo.</p>
+<h1 align="center"><img src="public/brand/readme-banner.svg" alt="Tearsheet" width="600"></h1>
 
 <p align="center">
-  <a href="https://tearsheet.malikzhang.com"><b>Try it live</b></a> &nbsp;·&nbsp;
-  <a href="https://youtu.be/_TyiYuu7dOM"><b>Watch the video</b></a> &nbsp;·&nbsp;
-  Built with Muse Spark on the Meta Model API
+  <b>Taste you can trace.</b><br>
+  Turns the photos you already take into design rules, then builds product screens from them.<br>
+  Every choice traces back to a spot on a photo. Free, open source, no account.
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/_TyiYuu7dOM"><img src="docs/readme/hero.webp" alt="Muse Spark reads a photo of a stage: blue boxes mark what it measured, three rules point back at them, and the photo tears into a tile in the library." width="840"></a>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-black?logo=react">
+  <img alt="Built with Muse Spark" src="https://img.shields.io/badge/built%20with-Muse%20Spark-2338E8">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
-<p align="center"><sub>Muse Spark reads a photo once: what it measured (in blue), the rules it keeps, and a tear made from the photo's own light.</sub></p>
 
-## Try it in 60 seconds
+<p align="center">
+  <a href="https://youtu.be/_TyiYuu7dOM"><img src="docs/readme/hero.webp" alt="Muse Spark reads a photo of a stage: blue boxes mark what it measured, three rules point back at them, and the photo tears into a tile in the library." width="720"></a>
+  <br><sub>Muse Spark reads a photo once: what it measured (in blue), the rules it keeps, and a tear made from the photo's own light.</sub>
+</p>
 
-No account and no photos of your own: twelve sample photos are already in the library.
-
-1. Open **[tearsheet.malikzhang.com](https://tearsheet.malikzhang.com)** and click **Make**.
-2. In **What are you making?**, type one sentence, for example "a reading tracker for the books I finish this year", and press Enter. Spark picks the photos in about 10–30 s.
-3. Under **From your photos**, tap a photo to turn it off, then tap it again to turn it back on. A caption says what moved.
-4. Click **Share**, then **Copy link**, for a read-only page with the screens and the reasons behind them.
-
-It works the same on a phone: **Make** is in the bar at the bottom, the photos sit under the screens, and **Share** stays at the top.
+<p align="center">
+  <a href="https://tearsheet.malikzhang.com"><b>Try it live</b></a> ·
+  <a href="https://youtu.be/_TyiYuu7dOM">Watch the video</a> ·
+  <a href="https://www.malikzhang.com/work/tearsheet">Case study</a>
+</p>
 
 ## Why
 
@@ -35,6 +32,17 @@ Then a new project starts, and none of it makes it into the design. The photos s
 Tearsheet keeps what you saved as material you can build with.
 
 What we like about a photo is rarely the thing in it. The Chicago stage photo works because the sign spans about 0.4 of the frame's width, the field is about 70% dark, and one warm color covers about 5% of it. None of that belongs to a stage. It belongs to any surface, including a screen. Tearsheet reads those relationships out of the photo and sets them again in a layout, so a stage from last winter becomes the hierarchy of a list you're building now.
+
+## Try it in 60 seconds
+
+No account and no photos of your own: twelve sample photos are already in the library.
+
+1. Open **[tearsheet.malikzhang.com](https://tearsheet.malikzhang.com)** and click **Make**.
+2. In **What are you making?**, type one sentence, for example "a reading tracker for the books I finish this year", and press Enter. Spark picks the photos in about 10 to 30 s.
+3. Under **From your photos**, tap a photo to turn it off, then tap it again to turn it back on. A caption says what moved.
+4. Click **Share**, then **Copy link**, for a read-only page with the screens and the reasons behind them.
+
+It works the same on a phone: **Make** is in the bar at the bottom, the photos sit under the screens, and **Share** stays at the top.
 
 ## Who it's for
 
@@ -80,7 +88,8 @@ Share one read-only link with the screens and the reasons behind them, or export
 - **Honest about the AI.** Spark has to quote the rule it picked a photo for, character for character, or the pick is dropped. Nothing is repaired or invented.
 - **Private by default.** Your library lives in your browser. A photo goes to Muse Spark once, to be read; picking sends only text.
 
-### Compared with asking a chat
+<details>
+<summary><b>Compared with asking a chat</b></summary>
 
 We gave the same six photos to Muse Spark as a plain chat, three times, on 2026-11-04. Same model on both sides; the difference is how it's used.
 
@@ -91,6 +100,8 @@ We gave the same six photos to Muse Spark as a plain chat, three times, on 2026-
 | What comes back | Advice to read | Two screens, laid out by those rules |
 | Changing one choice | Ask again | Tap a photo off or swap it |
 | The next project | Dig the photos out and describe your taste again | The library is already there |
+
+</details>
 
 ## Under the hood
 
@@ -106,7 +117,7 @@ Both calls use `muse-spark-1.3`. Everything after them is deterministic: sixteen
 **Checked, not assumed.**
 - The reading prompt and schema passed a sealed test before the product was built: three photos, one call each, judged against notes written in advance.
 - Across three sealed runs, the picker quoted 27 of 27 rules word for word and never matched a photo by its subject.
-- 770 tests pass. A layout contract test renders 1,320 combinations of sample photos and checks that no rule breaks: none do.
+- More than 780 tests pass. A layout contract test renders 1,320 combinations of sample photos and checks that no rule breaks: none do.
 - Every live call is logged with its tokens, cost and latency. A photo costs about 1.3–2.4¢ to read; a set of picks about 1–1.6¢.
 
 <details>
@@ -189,13 +200,20 @@ The evaluation harness (prompts, sealed photos, run records) lives in a separate
 - **More kinds of screens.** Tearsheet lays out a log and a board from the same rules. More screen shapes can run on the same sixteen parameters and the same library.
 - **Straight into code.** `handoff.md` already gives a coding agent every value with its source. Next is applying it to an app that already exists.
 
+## Contributing
+
+Issues and pull requests are welcome. If a reading looks wrong, say which photo and what you expected.
+
 ## About this build
 
-Built by Malik Zhang for the Meta Global AI Developer Hackathon (Indie track). Everything in this repo was built during the hackathon (Oct 26 to Nov 4, 2026), except the pictures: Malik's own photos and the credited sample images below.
+Designed and built by [Malik Zhang](https://www.malikzhang.com) for the Meta Global AI Developer Hackathon (Indie track). Everything in this repo was built during the hackathon (Oct 26 to Nov 4, 2026), except the pictures: Malik's own photos and the credited sample images below.
 
-## Sample credits
+## License and sample credits
 
-The code is under the MIT license (see `LICENSE`). The photos in `public/samples` and `public/fixtures` are not: each keeps its source's terms. `g1`, `g2`, `c1`, `calmmouse` and `greencar` are Malik Zhang's own photos. The others were picked to cover very different looks (type only, image only, an all-over pattern, mostly empty space, one accent, black and white, and one counterpoint) and carry their credit wherever the product shows them.
+The code is under the MIT license, see [LICENSE](LICENSE). The photos in `public/samples` and `public/fixtures` are not: each keeps its source's terms. `g1`, `g2`, `c1`, `calmmouse` and `greencar` are Malik Zhang's own photos. The others were picked to cover very different looks (type only, image only, an all-over pattern, mostly empty space, one accent, black and white, and one counterpoint) and carry their credit wherever the product shows them.
+
+<details>
+<summary><b>Credit for each sample</b></summary>
 
 | Sample | Work | Credit | License | Source |
 |---|---|---|---|---|
@@ -206,3 +224,5 @@ The code is under the MIT license (see `LICENSE`). The photos in `public/samples
 | `lissitzky-1923-dlya-golosa` | El Lissitzky, *Dlya Golosa* (For the Voice), page | Minneapolis Institute of Art, 1923 | Public Domain (Mia rights field) | [Mia 8553](https://collections.artsmia.org/art/8553) |
 | `secession-1902-beethoven-catalogue` | Ernst Stöhr, woodcut in the catalogue of the 14th Vienna Secession exhibition (Beethoven) | Minneapolis Institute of Art, 1902 | Public Domain (Mia rights field) | [Mia 119894](https://collections.artsmia.org/art/119894) |
 | `jpl-2016-visions-mars` | NASA/JPL, *Visions of the Future: Mars* | Courtesy NASA/JPL-Caltech | JPL image use policy: free to use with credit, no logos, no implied endorsement | [JPL](https://www.jpl.nasa.gov/galleries/visions-of-the-future/) |
+
+</details>

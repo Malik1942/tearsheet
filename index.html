@@ -6,21 +6,24 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Tearsheet · Taste you can trace.</title>
-    <meta name="description" content="Taste you can trace." />
+    <title>Tearsheet: turn photos you like into design rules and product screens</title>
+    <meta name="description" content="Tearsheet turns the photos you already take into design rules: proportion, contrast, where the accent sits. Then it builds product screens from them, every choice traced to a spot on a photo. Free, no account." />
+    <meta name="author" content="Malik Zhang" />
+    <link rel="canonical" href="https://tearsheet.malikzhang.com/" />
     <meta name="theme-color" content="#2338E8" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tearsheet" />
-    <meta property="og:title" content="Tearsheet" />
-    <meta property="og:description" content="Taste you can trace." />
-    <meta property="og:image" content="https://bricks-virid-nine.vercel.app/brand/og-default.png" />
+    <meta property="og:url" content="https://tearsheet.malikzhang.com/" />
+    <meta property="og:title" content="Tearsheet: taste you can trace" />
+    <meta property="og:description" content="Turns the photos you already take into design rules, then builds product screens from them." />
+    <meta property="og:image" content="https://tearsheet.malikzhang.com/brand/og-default.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Tearsheet" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tearsheet" />
-    <meta name="twitter:description" content="Taste you can trace." />
-    <meta name="twitter:image" content="https://bricks-virid-nine.vercel.app/brand/og-default.png" />
+    <meta name="twitter:title" content="Tearsheet: taste you can trace" />
+    <meta name="twitter:description" content="Turns the photos you already take into design rules, then builds product screens from them." />
+    <meta name="twitter:image" content="https://tearsheet.malikzhang.com/brand/og-default.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Tearsheet" />
@@ -29,9 +32,45 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Tearsheet",
+        "url": "https://tearsheet.malikzhang.com/",
+        "description": "A web app that reads the photos you like into design rules, then builds product screens from those rules, with every value traced to a spot on a photo.",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "image": "https://tearsheet.malikzhang.com/brand/og-default.png",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "sameAs": ["https://github.com/Malik1942/tearsheet", "https://www.malikzhang.com/work/tearsheet", "https://youtu.be/_TyiYuu7dOM"],
+        "author": { "@type": "Person", "name": "Malik Zhang", "url": "https://www.malikzhang.com" }
+      }
+    </script>
+    <!-- Readers without JavaScript, including most AI crawlers, get the text in #root. Everyone else never sees it: hidden before first paint, then replaced when React mounts. -->
+    <script>document.documentElement.classList.add('js')</script>
+    <style>.js .static-intro { display: none }</style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main class="static-intro">
+        <h1>Tearsheet: taste you can trace</h1>
+        <p>Tearsheet turns the photos you already take into design rules, then builds product screens from them. It keeps the relationships that make a photo look the way it does, such as proportion, contrast, and where the one bright thing sits, and it traces every choice on a screen back to a spot on a photo.</p>
+        <h2>How it works</h2>
+        <ol>
+          <li>Save a photo you like. Muse Spark, Meta's model, reads it once and keeps up to three rules, each linked to what it measured.</li>
+          <li>Say what you are making in one sentence. It picks the photos whose rules fit and lays out two screens.</li>
+          <li>Turn a photo off, swap it, or lock a value. Every value says where it came from.</li>
+          <li>Share a read-only link, or export parameters.json, tokens.css, and handoff.md for a coding agent.</li>
+        </ol>
+        <h2>Who it is for</h2>
+        <p>Product designers and indie developers who want an app to look like their own taste, and anyone handing a design to a coding agent with a reason behind each value. It is free, needs no account, and opens with twelve sample photos.</p>
+        <p>Tearsheet is open source: <a href="https://github.com/Malik1942/tearsheet">source on GitHub</a>. <a href="https://youtu.be/_TyiYuu7dOM">Watch the video</a> or read the <a href="https://www.malikzhang.com/work/tearsheet">case study</a>. Designed and built by <a href="https://www.malikzhang.com">Malik Zhang</a>.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
