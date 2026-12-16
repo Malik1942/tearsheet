@@ -253,7 +253,7 @@ export function BrickDetails({ brick, variant = 'page', open = true, summary, on
 
   if (page) return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <div className="flex flex-col gap-2 lg:sticky lg:top-[72px] lg:self-start">{toolbar}{photo}{meta}</div>
+      <div className="flex flex-col gap-2 lg:sticky lg:top-[72px] lg:self-start">{starter && brick.title && <h1 className="em">{brick.title}</h1>}{toolbar}{photo}{meta}</div>
       <div className="flex flex-col gap-4">
         {read && <PlainReading brick={brick} onPoint={setHl} />}
         {read && <div><MiniPreview params={mini.params} width={160} badge={mini.unexpressed} /></div>}
